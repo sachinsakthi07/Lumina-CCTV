@@ -1,0 +1,7 @@
+{
+  "name": "Lumina CCTV: Intelligent Low-Light Enhancement",
+  "description": "A real-time CCTV monitoring dashboard with adaptive low-light enhancement, motion detection, and multi-camera analysis.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

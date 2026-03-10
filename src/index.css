@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #050505;
+    --bg-secondary: #0a0a0a;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --border-primary: rgba(255, 255, 255, 0.05);
+    --glass-bg: rgba(24, 24, 27, 0.4);
+    --panel-bg: #18181b;
+  }
+
+  .light {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-primary: rgba(15, 23, 42, 0.05);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --panel-bg: #ffffff;
+  }
+
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-secondary)] font-sans antialiased transition-colors duration-300;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+  }
+}
+
+@layer components {
+  .contrast-grid {
+    background-image: 
+      linear-gradient(to right, var(--border-primary) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-primary) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .glass-panel {
+    @apply bg-[var(--glass-bg)] backdrop-blur-md border border-[var(--border-primary)];
+  }
+
+  .tech-border {
+    @apply border border-[var(--border-primary)] relative;
+  }
+
+  .tech-border::before {
+    content: '';
+    @apply absolute -top-px -left-px w-2 h-2 border-t border-l border-emerald-500/50;
+  }
+
+  .tech-border::after {
+    content: '';
+    @apply absolute -bottom-px -right-px w-2 h-2 border-b border-r border-emerald-500/50;
+  }
+}
